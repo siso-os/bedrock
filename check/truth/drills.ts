@@ -200,8 +200,22 @@ function fellOver(why: string, since: string | undefined, say: (line: string) =>
   return 2;
 }
 
+const DRILLS_USAGE = 'usage: siso-drills.ts [folder] [--since COMMIT] [--help]';
+
 /** `siso drills`: gives its exit code. `warn` gets what goes to stderr. */
 export async function drillsCli(args: readonly string[], say: (line: string) => void, warn: (line: string) => void): Promise<number> {
-  const { values: { since }, positionals: [folder = '.'] } = parseArgs({ args: [...args], options: { since: { type: 'string' } }, allowPositionals: true });
+  let parsed;
+  try {
+    parsed = parseArgs({
+      args: [...args],
+      options: { since: { type: 'string' }, help: { type: 'boolean', short: 'h', default: false } },
+      allowPositionals: true,
+    });
+  } catch (e: unknown) {
+    warn(`siso drills: ${e instanceof Error ? e.message : String(e)}\n${DRILLS_USAGE}`);
+    return 2;
+  }
+  if (parsed.values.help) { say(DRILLS_USAGE); return 0; }
+  const { values: { since }, positionals: [folder = '.'] } = parsed;
   return drills(folder, say, since).catch((e: unknown) => fellOver(e instanceof Error ? e.message : String(e), since, say, warn));
 }
