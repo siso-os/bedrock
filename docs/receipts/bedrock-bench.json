@@ -1,0 +1,1189 @@
+{
+  "schema": "siso.bench-scorecard/1",
+  "generatedAt": "2026-12-26T17:02:03.269Z",
+  "target": {
+    "name": "@siso-os/bedrock",
+    "path": ".",
+    "files": 1101,
+    "tsFiles": 721,
+    "testFiles": 248
+  },
+  "mode": "fast",
+  "elapsedMs": 1872,
+  "rawOverall": 87.12,
+  "overall": 87.12,
+  "grade": "B+",
+  "ceilings": [],
+  "dimensions": [
+    {
+      "id": "latency",
+      "label": "Build & Test Latency",
+      "status": "MEASURED",
+      "score": 46,
+      "summary": "5 static physics killer(s), 248 test file(s)",
+      "partner": {
+        "name": "test-coverage-guard",
+        "value": "248 test file(s), 0 skipped/todo",
+        "ok": true,
+        "detail": "Tests present with zero skipped/todo calls."
+      },
+      "findings": [
+        {
+          "id": "latency:UNPOOLED_DB_OR_DISK_TMP",
+          "severity": "high",
+          "message": "1 unpooled DB and 5 pooled DB test(s) without /dev/shm tmpfs configured.",
+          "fix": "Boot one warm pool via siso-test --service-daemon and set SISO_PG_TMP=/dev/shm on Linux CI.",
+          "count": 1,
+          "penalty": 18,
+          "samples": [
+            {
+              "file": "check/lint/ast-grep/scar-rules.test.ts",
+              "line": 1,
+              "detail": "UNPOOLED_DB_OR_DISK_TMP"
+            }
+          ]
+        },
+        {
+          "id": "latency:BARREL_TAINT_ISOLATION",
+          "severity": "medium",
+          "message": "18 pure test(s) import mixed barrels and would be forced into isolation=process without barrel pruning.",
+          "fix": "Run via siso-test (barrel-pruned isolation=none) or split pure helpers out of I/O barrels.",
+          "count": 18,
+          "penalty": 9,
+          "samples": [
+            {
+              "file": "check/boundary-contract/boundary-contract.test.ts",
+              "line": 1,
+              "detail": "BARREL_TAINT_ISOLATION"
+            },
+            {
+              "file": "check/code-grader/kit/drop-in-manifest.test.ts",
+              "line": 1,
+              "detail": "BARREL_TAINT_ISOLATION"
+            },
+            {
+              "file": "check/code-grader/kit/receipts.test.ts",
+              "line": 1,
+              "detail": "BARREL_TAINT_ISOLATION"
+            }
+          ]
+        },
+        {
+          "id": "latency:SELF_RATE_LIMIT_OR_RETRY_SLEEP",
+          "severity": "medium",
+          "message": "3+ file(s) contain 429/rate-limit or multi-second wall sleeps.",
+          "fix": "Inject fake clocks or disable local rate-limiter sleeps under test mode.",
+          "count": 3,
+          "penalty": 9,
+          "samples": [
+            {
+              "file": "check/bench/speed-audit.test.ts",
+              "line": 1,
+              "detail": "SELF_RATE_LIMIT_OR_RETRY_SLEEP"
+            },
+            {
+              "file": "check/bench/unified.dimensions.test.ts",
+              "line": 1,
+              "detail": "SELF_RATE_LIMIT_OR_RETRY_SLEEP"
+            },
+            {
+              "file": "check/dst/resilience.test.ts",
+              "line": 1,
+              "detail": "SELF_RATE_LIMIT_OR_RETRY_SLEEP"
+            }
+          ]
+        },
+        {
+          "id": "latency:FAKE_PROGRAM_BOOTS_NODE",
+          "severity": "medium",
+          "message": "6 test file(s) write a stand-in program that starts Node.",
+          "fix": "Answer from a shell `case` or a prepared reply file: a stand-in for git or ssh that starts Node pays its start on every call.",
+          "count": 6,
+          "penalty": 9,
+          "samples": [
+            {
+              "file": "check/bench/speed-audit.test.ts",
+              "line": 1,
+              "detail": "FAKE_PROGRAM_BOOTS_NODE"
+            },
+            {
+              "file": "check/engine/live.test.ts",
+              "line": 1,
+              "detail": "FAKE_PROGRAM_BOOTS_NODE"
+            },
+            {
+              "file": "check/host/kept-run.test.ts",
+              "line": 1,
+              "detail": "FAKE_PROGRAM_BOOTS_NODE"
+            }
+          ]
+        },
+        {
+          "id": "latency:PROMISES_TRACKED_BY_TEST_RUNNER",
+          "severity": "medium",
+          "message": "2 simulation test file(s) await in a loop on the test thread, where node:test follows every promise.",
+          "fix": "Profile one; if async_hooks is high, run the scenarios in a worker_thread and assert on what it returns.",
+          "count": 2,
+          "penalty": 9,
+          "samples": [
+            {
+              "file": "check/testloop/chrome-pool-daemon.test.ts",
+              "line": 1,
+              "detail": "PROMISES_TRACKED_BY_TEST_RUNNER"
+            },
+            {
+              "file": "ship/deploy/release-ledger-dst.test.ts",
+              "line": 1,
+              "detail": "PROMISES_TRACKED_BY_TEST_RUNNER"
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "defaultTestFiles": 248,
+        "detectedTestFiles": 248,
+        "physicsKillers": 5,
+        "skippedTests": 0,
+        "timedProbes": 0,
+        "probeTotalMs": 0
+      }
+    },
+    {
+      "id": "hygiene",
+      "label": "Type, Lint & Dead-Code Hygiene",
+      "status": "MEASURED",
+      "score": 76.7,
+      "summary": "code-grader L1=77 L2=75 L3=85 L4=71 (23 signal(s) below 100%)",
+      "partner": {
+        "name": "anti-stub-and-skip",
+        "value": "0 skipped/todo, 0 prod stub(s)",
+        "ok": true,
+        "detail": "Zero skipped tests and zero prod stubs."
+      },
+      "findings": [
+        {
+          "id": "hygiene:L2.04",
+          "severity": "high",
+          "message": "[L2.04] Cyclomatic complexity proxy <= 10 per function: 2676/3217 functions <= 10 branches (83.18%)",
+          "fix": "Split decision-heavy functions; replace branch ladders with lookup tables.",
+          "count": 541,
+          "penalty": 25,
+          "samples": [
+            {
+              "file": "check/bench/auto-gen.ts",
+              "line": 27,
+              "detail": "cyclomatic-10"
+            },
+            {
+              "file": "check/bench/bin/siso-bench.ts",
+              "line": 20,
+              "detail": "cyclomatic-10"
+            },
+            {
+              "file": "check/bench/coverage.ts",
+              "line": 13,
+              "detail": "cyclomatic-10"
+            }
+          ]
+        },
+        {
+          "id": "hygiene:L1.07",
+          "severity": "high",
+          "message": "[L1.07] Optional safety caps (`memoryMb?:`, `timeoutMs?:`, `limit?:`): 16 optional caps",
+          "fix": "Make every resource cap required with a stated default at the boundary.",
+          "count": 16,
+          "penalty": 25,
+          "samples": [
+            {
+              "file": "check/bench/runner.ts",
+              "line": 36,
+              "detail": "optional-safety-caps"
+            },
+            {
+              "file": "check/dst/every-stop.ts",
+              "line": 32,
+              "detail": "optional-safety-caps"
+            },
+            {
+              "file": "check/dst/every-stop.ts",
+              "line": 57,
+              "detail": "optional-safety-caps"
+            }
+          ]
+        },
+        {
+          "id": "hygiene:L2.09",
+          "severity": "high",
+          "message": "[L2.09] Dynamic `new RegExp(variable)` (ReDoS / injection; UPPER_CASE constants pass): 10 dynamic regexps",
+          "fix": "Use a literal regex, or escape the input and bound its length before compiling.",
+          "count": 10,
+          "penalty": 25,
+          "samples": [
+            {
+              "file": "check/scan/glob.ts",
+              "line": 84,
+              "detail": "dynamic-regexp"
+            },
+            {
+              "file": "check/scan/scan.ts",
+              "line": 47,
+              "detail": "dynamic-regexp"
+            },
+            {
+              "file": "check/scan/scan.ts",
+              "line": 57,
+              "detail": "dynamic-regexp"
+            }
+          ]
+        },
+        {
+          "id": "hygiene:L2.13",
+          "severity": "high",
+          "message": "[L2.13] `Number(a) - Number(b)` aggregate precision loss: 3 Number() arithmetic",
+          "fix": "Subtract integer minor units (or BigInt) parsed once at the boundary.",
+          "count": 3,
+          "penalty": 25,
+          "samples": [
+            {
+              "file": "check/proved-skip/bin/siso-proved-skip.ts",
+              "line": 10,
+              "detail": "number-minus-number"
+            },
+            {
+              "file": "check/teeth/diff-mutants.ts",
+              "line": 457,
+              "detail": "number-minus-number"
+            },
+            {
+              "file": "check/truth/lib/prove-cost.ts",
+              "line": 25,
+              "detail": "number-minus-number"
+            }
+          ]
+        },
+        {
+          "id": "hygiene:L4.08",
+          "severity": "high",
+          "message": "[L4.08] Exactly one wire-contract package: no contract package",
+          "fix": "Keep every request/response type in one contract package that both client and server import.",
+          "count": 1,
+          "penalty": 25,
+          "samples": []
+        },
+        {
+          "id": "hygiene:L4.14",
+          "severity": "high",
+          "message": "[L4.14] Route manifest / OpenAPI matches the code routes: no route manifest or OpenAPI file",
+          "fix": "Regenerate the route manifest from the code (and fail CI when it drifts).",
+          "count": 1,
+          "penalty": 25,
+          "samples": []
+        },
+        {
+          "id": "hygiene:L1.06",
+          "severity": "high",
+          "message": "[L1.06] Branded ID / minor-unit money coverage: 6/96 id/money fields branded (6.25%)",
+          "fix": "Type ids as branded types (UserId) and money as integer minor units (amountMinor).",
+          "count": 90,
+          "penalty": 23.44,
+          "samples": [
+            {
+              "file": "check/bench/tombstones.ts",
+              "line": 10,
+              "detail": "branded-ids-minor-money"
+            },
+            {
+              "file": "check/bench/tombstones.ts",
+              "line": 11,
+              "detail": "branded-ids-minor-money"
+            },
+            {
+              "file": "check/bench/tombstones.ts",
+              "line": 29,
+              "detail": "branded-ids-minor-money"
+            }
+          ]
+        },
+        {
+          "id": "hygiene:L4.03",
+          "severity": "high",
+          "message": "[L4.03] Tables named in code exist in migrations: 3/11 table references resolve (27.27%)",
+          "fix": "Add the migration that creates the table, or fix the name in the query.",
+          "count": 8,
+          "penalty": 18.18,
+          "samples": [
+            {
+              "file": "check/rewrite-gates/non-superuser-pg-gate.ts",
+              "line": 21,
+              "detail": "sql-code-alignment"
+            },
+            {
+              "file": "parts/app/index.ts",
+              "line": 37,
+              "detail": "sql-code-alignment"
+            },
+            {
+              "file": "parts/app/index.ts",
+              "line": 42,
+              "detail": "sql-code-alignment"
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "activeLayers": 4,
+        "applicableSignals": 48,
+        "failingSignals": 23,
+        "skippedTests": 0,
+        "prodStubs": 0,
+        "layer1": 76.61,
+        "layer2": 74.6,
+        "layer3": 84.85,
+        "layer4": 70.73
+      }
+    },
+    {
+      "id": "security",
+      "label": "Security, License & Secret Fence",
+      "status": "MEASURED",
+      "score": 100,
+      "summary": "Clean: 0 secrets, 0 injections, 0 denied SPDX, 0 ee/ dirs, 0 private leaks",
+      "partner": {
+        "name": "hard-ceiling-guard",
+        "value": "0 critical hit(s), 0 ee/, 0 privacy",
+        "ok": true,
+        "detail": "No security or license ceiling triggered."
+      },
+      "findings": [],
+      "metrics": {
+        "secrets": 0,
+        "sqlConcat": 0,
+        "shellInjection": 0,
+        "deniedSpdx": 0,
+        "enterpriseEeDirs": 0,
+        "personalPaths": 0,
+        "tailnetLeaks": 0
+      }
+    },
+    {
+      "id": "scars",
+      "label": "Scars, Vaccines & Planted-Bug Guards",
+      "status": "MEASURED",
+      "score": 100,
+      "summary": "38/38 guards exist, 38/38 planted repros, 79 planted test file(s)",
+      "partner": {
+        "name": "planted-bug-ratio",
+        "value": "38/38 guards, 38/38 planted",
+        "ok": true,
+        "detail": "All recorded scars have live guards and planted repros."
+      },
+      "findings": [],
+      "metrics": {
+        "hasScarsJson": true,
+        "totalScars": 38,
+        "guardsExisting": 38,
+        "plantedRepros": 38,
+        "vaccineTestFiles": 14,
+        "plantedTestFiles": 79
+      }
+    },
+    {
+      "id": "weight",
+      "label": "Dependency & Bundle Weight",
+      "status": "MEASURED",
+      "score": 100,
+      "summary": "prodDeps=0, devDeps=9, transitive=151",
+      "partner": {
+        "name": "transitive-and-ship-budget",
+        "value": "prod=0, transitiveProd=0, unlicensed=0, >2MiB=0",
+        "ok": true,
+        "detail": "Zero oversized blobs and zero unlicensed prod transitive deps."
+      },
+      "findings": [],
+      "metrics": {
+        "prodDeps": 0,
+        "devDeps": 9,
+        "transitiveTotal": 151,
+        "transitiveProd": 0,
+        "unlicensedProd": 0,
+        "shippedEntries": 0,
+        "shippedFiles": 0,
+        "oversizedBlobs": 0
+      }
+    },
+    {
+      "id": "web",
+      "label": "UI, A11y & Web Hygiene",
+      "status": "N/A",
+      "score": null,
+      "summary": "No HTML/CSS/JSX/TSX web assets found — excluded from overall average",
+      "partner": {
+        "name": "web-asset-denominator",
+        "value": "0 web assets (N/A)",
+        "ok": true,
+        "detail": "Auto-activates whenever HTML, CSS, JSX, or TSX files exist."
+      },
+      "findings": [],
+      "metrics": {
+        "webAssets": 0,
+        "htmlFiles": 0,
+        "cssFiles": 0,
+        "jsxFiles": 0
+      }
+    },
+    {
+      "id": "agentReadiness",
+      "label": "Agent-Readiness & Knowledge Hygiene",
+      "status": "MEASURED",
+      "score": 100,
+      "summary": "AGENTS.md=3049B, rootDirs=6, manifests=3/3",
+      "partner": {
+        "name": "boot-payload-and-manifests",
+        "value": "AGENTS.md=3049B, rootDirs=6, valid=3/3",
+        "ok": true,
+        "detail": "Boot payload <= 4096B and all present manifests valid."
+      },
+      "findings": [],
+      "metrics": {
+        "agentsMdBytes": 3049,
+        "claudeMdBytes": -1,
+        "topLevelDirs": 6,
+        "presentManifests": 3,
+        "validManifests": 3
+      }
+    }
+  ],
+  "agentPunchList": [
+    {
+      "rank": 1,
+      "id": "hygiene:L4.08",
+      "dimension": "hygiene",
+      "kind": "finding",
+      "title": "[L4.08] Exactly one wire-contract package: no contract package",
+      "why": "[L4.08] Exactly one wire-contract package: no contract package",
+      "exactFix": "Keep every request/response type in one contract package that both client and server import.",
+      "ceiling": null,
+      "pointsGain": 4.17,
+      "editCount": 1,
+      "pointsPerEdit": 4.17,
+      "samples": []
+    },
+    {
+      "rank": 2,
+      "id": "hygiene:L4.14",
+      "dimension": "hygiene",
+      "kind": "finding",
+      "title": "[L4.14] Route manifest / OpenAPI matches the code routes: no route manifest or OpenAPI file",
+      "why": "[L4.14] Route manifest / OpenAPI matches the code routes: no route manifest or OpenAPI file",
+      "exactFix": "Regenerate the route manifest from the code (and fail CI when it drifts).",
+      "ceiling": null,
+      "pointsGain": 4.17,
+      "editCount": 1,
+      "pointsPerEdit": 4.17,
+      "samples": []
+    },
+    {
+      "rank": 3,
+      "id": "latency:UNPOOLED_DB_OR_DISK_TMP",
+      "dimension": "latency",
+      "kind": "finding",
+      "title": "1 unpooled DB and 5 pooled DB test(s) without /dev/shm tmpfs configured.",
+      "why": "1 unpooled DB and 5 pooled DB test(s) without /dev/shm tmpfs configured.",
+      "exactFix": "Boot one warm pool via siso-test --service-daemon and set SISO_PG_TMP=/dev/shm on Linux CI.",
+      "ceiling": null,
+      "pointsGain": 3,
+      "editCount": 1,
+      "pointsPerEdit": 3,
+      "samples": [
+        {
+          "file": "check/lint/ast-grep/scar-rules.test.ts",
+          "line": 1,
+          "detail": "UNPOOLED_DB_OR_DISK_TMP"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "id": "hygiene:L2.13",
+      "dimension": "hygiene",
+      "kind": "finding",
+      "title": "[L2.13] `Number(a) - Number(b)` aggregate precision loss: 3 Number() arithmetic",
+      "why": "[L2.13] `Number(a) - Number(b)` aggregate precision loss: 3 Number() arithmetic",
+      "exactFix": "Subtract integer minor units (or BigInt) parsed once at the boundary.",
+      "ceiling": null,
+      "pointsGain": 4.17,
+      "editCount": 3,
+      "pointsPerEdit": 1.39,
+      "samples": [
+        {
+          "file": "check/proved-skip/bin/siso-proved-skip.ts",
+          "line": 10,
+          "detail": "number-minus-number"
+        },
+        {
+          "file": "check/teeth/diff-mutants.ts",
+          "line": 457,
+          "detail": "number-minus-number"
+        },
+        {
+          "file": "check/truth/lib/prove-cost.ts",
+          "line": 25,
+          "detail": "number-minus-number"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "id": "latency:PROMISES_TRACKED_BY_TEST_RUNNER",
+      "dimension": "latency",
+      "kind": "finding",
+      "title": "2 simulation test file(s) await in a loop on the test thread, where node:test follows every promise.",
+      "why": "2 simulation test file(s) await in a loop on the test thread, where node:test follows every promise.",
+      "exactFix": "Profile one; if async_hooks is high, run the scenarios in a worker_thread and assert on what it returns.",
+      "ceiling": null,
+      "pointsGain": 1.5,
+      "editCount": 2,
+      "pointsPerEdit": 0.75,
+      "samples": [
+        {
+          "file": "check/testloop/chrome-pool-daemon.test.ts",
+          "line": 1,
+          "detail": "PROMISES_TRACKED_BY_TEST_RUNNER"
+        },
+        {
+          "file": "ship/deploy/release-ledger-dst.test.ts",
+          "line": 1,
+          "detail": "PROMISES_TRACKED_BY_TEST_RUNNER"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "id": "latency:SELF_RATE_LIMIT_OR_RETRY_SLEEP",
+      "dimension": "latency",
+      "kind": "finding",
+      "title": "3+ file(s) contain 429/rate-limit or multi-second wall sleeps.",
+      "why": "3+ file(s) contain 429/rate-limit or multi-second wall sleeps.",
+      "exactFix": "Inject fake clocks or disable local rate-limiter sleeps under test mode.",
+      "ceiling": null,
+      "pointsGain": 1.5,
+      "editCount": 3,
+      "pointsPerEdit": 0.5,
+      "samples": [
+        {
+          "file": "check/bench/speed-audit.test.ts",
+          "line": 1,
+          "detail": "SELF_RATE_LIMIT_OR_RETRY_SLEEP"
+        },
+        {
+          "file": "check/bench/unified.dimensions.test.ts",
+          "line": 1,
+          "detail": "SELF_RATE_LIMIT_OR_RETRY_SLEEP"
+        },
+        {
+          "file": "check/dst/resilience.test.ts",
+          "line": 1,
+          "detail": "SELF_RATE_LIMIT_OR_RETRY_SLEEP"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "id": "hygiene:L2.09",
+      "dimension": "hygiene",
+      "kind": "finding",
+      "title": "[L2.09] Dynamic `new RegExp(variable)` (ReDoS / injection; UPPER_CASE constants pass): 10 dynamic regexps",
+      "why": "[L2.09] Dynamic `new RegExp(variable)` (ReDoS / injection; UPPER_CASE constants pass): 10 dynamic regexps",
+      "exactFix": "Use a literal regex, or escape the input and bound its length before compiling.",
+      "ceiling": null,
+      "pointsGain": 4.17,
+      "editCount": 10,
+      "pointsPerEdit": 0.42,
+      "samples": [
+        {
+          "file": "check/scan/glob.ts",
+          "line": 84,
+          "detail": "dynamic-regexp"
+        },
+        {
+          "file": "check/scan/scan.ts",
+          "line": 47,
+          "detail": "dynamic-regexp"
+        },
+        {
+          "file": "check/scan/scan.ts",
+          "line": 57,
+          "detail": "dynamic-regexp"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "id": "hygiene:L4.03",
+      "dimension": "hygiene",
+      "kind": "finding",
+      "title": "[L4.03] Tables named in code exist in migrations: 3/11 table references resolve (27.27%)",
+      "why": "[L4.03] Tables named in code exist in migrations: 3/11 table references resolve (27.27%)",
+      "exactFix": "Add the migration that creates the table, or fix the name in the query.",
+      "ceiling": null,
+      "pointsGain": 3.03,
+      "editCount": 8,
+      "pointsPerEdit": 0.38,
+      "samples": [
+        {
+          "file": "check/rewrite-gates/non-superuser-pg-gate.ts",
+          "line": 21,
+          "detail": "sql-code-alignment"
+        },
+        {
+          "file": "parts/app/index.ts",
+          "line": 37,
+          "detail": "sql-code-alignment"
+        },
+        {
+          "file": "parts/app/index.ts",
+          "line": 42,
+          "detail": "sql-code-alignment"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "id": "hygiene:L1.07",
+      "dimension": "hygiene",
+      "kind": "finding",
+      "title": "[L1.07] Optional safety caps (`memoryMb?:`, `timeoutMs?:`, `limit?:`): 16 optional caps",
+      "why": "[L1.07] Optional safety caps (`memoryMb?:`, `timeoutMs?:`, `limit?:`): 16 optional caps",
+      "exactFix": "Make every resource cap required with a stated default at the boundary.",
+      "ceiling": null,
+      "pointsGain": 4.17,
+      "editCount": 16,
+      "pointsPerEdit": 0.26,
+      "samples": [
+        {
+          "file": "check/bench/runner.ts",
+          "line": 36,
+          "detail": "optional-safety-caps"
+        },
+        {
+          "file": "check/dst/every-stop.ts",
+          "line": 32,
+          "detail": "optional-safety-caps"
+        },
+        {
+          "file": "check/dst/every-stop.ts",
+          "line": 57,
+          "detail": "optional-safety-caps"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "id": "latency:FAKE_PROGRAM_BOOTS_NODE",
+      "dimension": "latency",
+      "kind": "finding",
+      "title": "6 test file(s) write a stand-in program that starts Node.",
+      "why": "6 test file(s) write a stand-in program that starts Node.",
+      "exactFix": "Answer from a shell `case` or a prepared reply file: a stand-in for git or ssh that starts Node pays its start on every call.",
+      "ceiling": null,
+      "pointsGain": 1.5,
+      "editCount": 6,
+      "pointsPerEdit": 0.25,
+      "samples": [
+        {
+          "file": "check/bench/speed-audit.test.ts",
+          "line": 1,
+          "detail": "FAKE_PROGRAM_BOOTS_NODE"
+        },
+        {
+          "file": "check/engine/live.test.ts",
+          "line": 1,
+          "detail": "FAKE_PROGRAM_BOOTS_NODE"
+        },
+        {
+          "file": "check/host/kept-run.test.ts",
+          "line": 1,
+          "detail": "FAKE_PROGRAM_BOOTS_NODE"
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "id": "hygiene:L2.15",
+      "dimension": "hygiene",
+      "kind": "signal",
+      "title": "[L2.15] ast-grep + oxlint configured, with a clean lint receipt",
+      "why": "ast-grep + oxlint configured, with a clean lint receipt: measured 2/3 lint checks present, target all 3.",
+      "exactFix": "Add sgconfig.yml and an oxlint config, and commit the latest clean lint receipt.",
+      "ceiling": null,
+      "pointsGain": 0.1,
+      "editCount": 1,
+      "pointsPerEdit": 0.1,
+      "samples": []
+    },
+    {
+      "rank": 12,
+      "id": "latency:BARREL_TAINT_ISOLATION",
+      "dimension": "latency",
+      "kind": "finding",
+      "title": "18 pure test(s) import mixed barrels and would be forced into isolation=process without barrel pruning.",
+      "why": "18 pure test(s) import mixed barrels and would be forced into isolation=process without barrel pruning.",
+      "exactFix": "Run via siso-test (barrel-pruned isolation=none) or split pure helpers out of I/O barrels.",
+      "ceiling": null,
+      "pointsGain": 1.5,
+      "editCount": 18,
+      "pointsPerEdit": 0.08,
+      "samples": [
+        {
+          "file": "check/boundary-contract/boundary-contract.test.ts",
+          "line": 1,
+          "detail": "BARREL_TAINT_ISOLATION"
+        },
+        {
+          "file": "check/code-grader/kit/drop-in-manifest.test.ts",
+          "line": 1,
+          "detail": "BARREL_TAINT_ISOLATION"
+        },
+        {
+          "file": "check/code-grader/kit/receipts.test.ts",
+          "line": 1,
+          "detail": "BARREL_TAINT_ISOLATION"
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "id": "hygiene:L3.05",
+      "dimension": "hygiene",
+      "kind": "signal",
+      "title": "[L3.05] Production stubs (null-returning ports, not-wired flags, not-implemented throws)",
+      "why": "Production stubs (null-returning ports, not-wired flags, not-implemented throws): measured 1 stubs, target 0.",
+      "exactFix": "Wire the real adapter or delete the port; a stub in production is a feature that silently does nothing.",
+      "ceiling": null,
+      "pointsGain": 0.08,
+      "editCount": 1,
+      "pointsPerEdit": 0.08,
+      "samples": [
+        {
+          "file": "check/truth/reality-gates.ts",
+          "line": 21,
+          "detail": "'\\\\b(NO_[A-Z][A-Z0-9_]*|closed[A-Z][A-Za-z0-9]*|NOT_WIRED|'"
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "id": "hygiene:L4.05",
+      "dimension": "hygiene",
+      "kind": "signal",
+      "title": "[L4.05] Branches on role names instead of capabilities",
+      "why": "1 auth checks branch on a role name, so adding a role means editing every branch.",
+      "exactFix": "Replace `user.role === 'admin'` with `can(user, '<capability>')` backed by one role-to-capability table.",
+      "ceiling": null,
+      "pointsGain": 0.08,
+      "editCount": 1,
+      "pointsPerEdit": 0.08,
+      "samples": [
+        {
+          "file": "parts/contract/policy-rls.ts",
+          "line": 118,
+          "detail": "mine.some((r) => r.allowed && r.sameTenant === isTenant && r.sameOwner === isOwner && r.approved === is));"
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "id": "hygiene:L1.14",
+      "dimension": "hygiene",
+      "kind": "signal",
+      "title": "[L1.14] Float arithmetic on money",
+      "why": "Float arithmetic on money: measured 1 float money operations, target 0.",
+      "exactFix": "Hold money as integer minor units; multiply by integer basis points with a stated rounding rule.",
+      "ceiling": null,
+      "pointsGain": 0.06,
+      "editCount": 1,
+      "pointsPerEdit": 0.06,
+      "samples": [
+        {
+          "file": "check/truth/reality-gates.ts",
+          "line": 163,
+          "detail": "realIoRatio: total === 0 ? 0 : Number(((tierA + tierB) / total).toFixed(3)),"
+        }
+      ]
+    },
+    {
+      "rank": 16,
+      "id": "hygiene:L1.06",
+      "dimension": "hygiene",
+      "kind": "finding",
+      "title": "[L1.06] Branded ID / minor-unit money coverage: 6/96 id/money fields branded (6.25%)",
+      "why": "[L1.06] Branded ID / minor-unit money coverage: 6/96 id/money fields branded (6.25%)",
+      "exactFix": "Type ids as branded types (UserId) and money as integer minor units (amountMinor).",
+      "ceiling": null,
+      "pointsGain": 3.91,
+      "editCount": 90,
+      "pointsPerEdit": 0.04,
+      "samples": [
+        {
+          "file": "check/bench/tombstones.ts",
+          "line": 10,
+          "detail": "branded-ids-minor-money"
+        },
+        {
+          "file": "check/bench/tombstones.ts",
+          "line": 11,
+          "detail": "branded-ids-minor-money"
+        },
+        {
+          "file": "check/bench/tombstones.ts",
+          "line": 29,
+          "detail": "branded-ids-minor-money"
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "id": "hygiene:L1.09",
+      "dimension": "hygiene",
+      "kind": "signal",
+      "title": "[L1.09] `satisfies` over literal casts (`{...} as T`)",
+      "why": "`satisfies` over literal casts (`{...} as T`): measured 2/7 literal checks via satisfies (28.57%), target 100% satisfies.",
+      "exactFix": "Write `const x = {...} satisfies T` so the literal is checked, not asserted.",
+      "ceiling": null,
+      "pointsGain": 0.21,
+      "editCount": 5,
+      "pointsPerEdit": 0.04,
+      "samples": [
+        {
+          "file": "check/lint/bin/siso-knip.ts",
+          "line": 42,
+          "detail": "keepReadings({ principal: proto(a, 'ProjectPrincipal'), worker: proto(b, 'WorkspaceWorker'), parse: c?.['_parseFile'], about: codeOf(pkg) } as Insides,"
+        },
+        {
+          "file": "parts/contract/kernel.ts",
+          "line": 129,
+          "detail": "return r.ok ? ok({ schema: PIN_SCHEMA, ...r.value } as Pin) : r;"
+        },
+        {
+          "file": "parts/contract/kernel.ts",
+          "line": 145,
+          "detail": "return r.ok ? ok({ schema: RECEIPT_SCHEMA, ...r.value } as KernelReceipt) : r;"
+        }
+      ]
+    },
+    {
+      "rank": 18,
+      "id": "hygiene:L3.11",
+      "dimension": "hygiene",
+      "kind": "signal",
+      "title": "[L3.11] Hard-coded live hosts and personal emails in code",
+      "why": "Hard-coded live hosts and personal emails in code: measured 1 host/email leaks, target 0.",
+      "exactFix": "Read hosts from config; use example.com addresses in code and tests.",
+      "ceiling": null,
+      "pointsGain": 0.04,
+      "editCount": 1,
+      "pointsPerEdit": 0.04,
+      "samples": [
+        {
+          "file": "ship/deploy/pull-deploy.test.ts",
+          "line": 116,
+          "detail": "'https://evil.example/acme/web/releases/download/v1/a.tgz', 'https://user:pw@github.com/acme/web/releases/download/v1/a.tgz',"
+        }
+      ]
+    },
+    {
+      "rank": 19,
+      "id": "hygiene:L3.02",
+      "dimension": "hygiene",
+      "kind": "signal",
+      "title": "[L3.02] Orphan modules (imported by nothing, not an entry)",
+      "why": "14 production modules are imported by nothing and are not an entry.",
+      "exactFix": "Delete orphan modules or import them from the code that should use them.",
+      "ceiling": null,
+      "pointsGain": 0.29,
+      "editCount": 14,
+      "pointsPerEdit": 0.02,
+      "samples": [
+        {
+          "file": "check/docgc/index.ts",
+          "line": 1,
+          "detail": "// The doc GC's door: everything bin/siso-doc-gc.ts and its tests import."
+        },
+        {
+          "file": "check/dst/every-stop-child.ts",
+          "line": 1,
+          "detail": "// Loaded in front of a program by everyStop's `life.node`: counts what it does outside itself and breaks it where the plan says."
+        },
+        {
+          "file": "check/lint/oxlint-v22/refresh-known-rules.ts",
+          "line": 1,
+          "detail": "// Regenerates known-rules.json from the oxlint binary found by findOxlint(). Run when oxlint is upgraded."
+        }
+      ]
+    },
+    {
+      "rank": 20,
+      "id": "hygiene:L2.04",
+      "dimension": "hygiene",
+      "kind": "finding",
+      "title": "[L2.04] Cyclomatic complexity proxy <= 10 per function: 2676/3217 functions <= 10 branches (83.18%)",
+      "why": "[L2.04] Cyclomatic complexity proxy <= 10 per function: 2676/3217 functions <= 10 branches (83.18%)",
+      "exactFix": "Split decision-heavy functions; replace branch ladders with lookup tables.",
+      "ceiling": null,
+      "pointsGain": 4.17,
+      "editCount": 541,
+      "pointsPerEdit": 0.01,
+      "samples": [
+        {
+          "file": "check/bench/auto-gen.ts",
+          "line": 27,
+          "detail": "cyclomatic-10"
+        },
+        {
+          "file": "check/bench/bin/siso-bench.ts",
+          "line": 20,
+          "detail": "cyclomatic-10"
+        },
+        {
+          "file": "check/bench/coverage.ts",
+          "line": 13,
+          "detail": "cyclomatic-10"
+        }
+      ]
+    },
+    {
+      "rank": 21,
+      "id": "hygiene:L3.04",
+      "dimension": "hygiene",
+      "kind": "signal",
+      "title": "[L3.04] Exports nothing imports",
+      "why": "200/2075 exports unused (9.64%): exported symbols nothing imports.",
+      "exactFix": "Delete the unused export or drop the `export` keyword.",
+      "ceiling": null,
+      "pointsGain": 0.13,
+      "editCount": 200,
+      "pointsPerEdit": 0,
+      "samples": [
+        {
+          "file": "check/bench/speed-audit.ts",
+          "line": 12,
+          "detail": "export interface CiBudgetSpec {"
+        },
+        {
+          "file": "check/bench/speed-audit.ts",
+          "line": 16,
+          "detail": "export interface BudgetBreach { readonly target: string; readonly actualMs: number; readonly limitMs: number }"
+        },
+        {
+          "file": "check/bench/speed-audit.ts",
+          "line": 17,
+          "detail": "export interface RatchetViolation { readonly field: string; readonly prev: number; readonly curr: number | null }"
+        }
+      ]
+    },
+    {
+      "rank": 22,
+      "id": "hygiene:L1.03",
+      "dimension": "hygiene",
+      "kind": "signal",
+      "title": "[L1.03] `as` cast density (excluding `as const`)",
+      "why": "171 `as` casts assert a type the compiler cannot prove.",
+      "exactFix": "Replace `x as T` with a type guard or `satisfies T`.",
+      "ceiling": null,
+      "pointsGain": 0.11,
+      "editCount": 171,
+      "pointsPerEdit": 0,
+      "samples": [
+        {
+          "file": "check/bench/categories.ts",
+          "line": 22,
+          "detail": "export const categoryIds = Object.keys(categories) as Category[];"
+        },
+        {
+          "file": "check/bench/speed-audit.ts",
+          "line": 308,
+          "detail": "const prev = v.compare && existsSync(resolve(v.compare)) ? (parseJson(readFileSync(resolve(v.compare), 'utf8')) as SpeedAuditReport) : undefined;"
+        },
+        {
+          "file": "check/compound/index.ts",
+          "line": 141,
+          "detail": "const extracted = direct.ok ? { packets: [direct.packet], errors: [] as string[] } : extractPackets(text);"
+        }
+      ]
+    },
+    {
+      "rank": 23,
+      "id": "hygiene:L3.01",
+      "dimension": "hygiene",
+      "kind": "signal",
+      "title": "[L3.01] Production files reached from an entrypoint",
+      "why": "Production files reached from an entrypoint: measured 409/474 reached (86.29%), target >= 95% (0 at 50%).",
+      "exactFix": "Wire each unreached file into an entrypoint (bin/, package main/exports, a main-guard) or delete it.",
+      "ceiling": null,
+      "pointsGain": 0.08,
+      "editCount": 65,
+      "pointsPerEdit": 0,
+      "samples": [
+        {
+          "file": "check/docgc/checks.ts",
+          "line": 1,
+          "detail": "// The policy's per-file checks. orphan: an inbox doc without valid lifecycle frontmatter (created, owner, status);"
+        },
+        {
+          "file": "check/docgc/corpus.ts",
+          "line": 1,
+          "detail": "// unread-corpus: every corpus/*.json must be named by at least one non-test .ts source file that reads it. A corpus file"
+        },
+        {
+          "file": "check/docgc/distill.ts",
+          "line": 1,
+          "detail": "// A distillation is real only when each distill_to ref resolves (the file exists and the id is in it) AND the commit"
+        }
+      ]
+    },
+    {
+      "rank": 24,
+      "id": "hygiene:L2.01",
+      "dimension": "hygiene",
+      "kind": "signal",
+      "title": "[L2.01] Production files <= 250 LOC",
+      "why": "29 production files exceed 250 LOC and hide several responsibilities.",
+      "exactFix": "Split files over 250 lines along their seams (one concept per file).",
+      "ceiling": null,
+      "pointsGain": 0.04,
+      "editCount": 29,
+      "pointsPerEdit": 0,
+      "samples": [
+        {
+          "file": "check/bench/measure.ts",
+          "line": 302,
+          "detail": "}"
+        },
+        {
+          "file": "check/bench/speed-audit.ts",
+          "line": 322,
+          "detail": "const overBudget = (budgetBreaches?.length ?? 0) > 0;"
+        },
+        {
+          "file": "check/compound/distill.ts",
+          "line": 478,
+          "detail": "const prose = raw.filter((file) => file.kind === 'prose');"
+        }
+      ]
+    },
+    {
+      "rank": 25,
+      "id": "hygiene:L2.02",
+      "dimension": "hygiene",
+      "kind": "signal",
+      "title": "[L2.02] Functions <= 60 lines",
+      "why": "63 functions exceed 60 lines.",
+      "exactFix": "Extract named steps from functions longer than 60 lines.",
+      "ceiling": null,
+      "pointsGain": 0.03,
+      "editCount": 63,
+      "pointsPerEdit": 0,
+      "samples": [
+        {
+          "file": "check/bench/auto-gen.ts",
+          "line": 27,
+          "detail": "export function generate(root: string): Manifest {"
+        },
+        {
+          "file": "check/bench/measure.ts",
+          "line": 229,
+          "detail": "export function measure(root: string, manifest: Manifest, sha: string | null): Reading[] {"
+        },
+        {
+          "file": "check/bench/scan-suite.ts",
+          "line": 59,
+          "detail": "export function scanSuite(repo: string): SuiteScanReport {"
+        }
+      ]
+    },
+    {
+      "rank": 26,
+      "id": "hygiene:L1.12",
+      "dimension": "hygiene",
+      "kind": "signal",
+      "title": "[L1.12] Exported functions with an explicit return type",
+      "why": "Exported functions with an explicit return type: measured 1336/1358 exported functions typed (98.38%), target >= 90%.",
+      "exactFix": "Annotate the return type of every exported function: the public contract should not be inferred.",
+      "ceiling": null,
+      "pointsGain": 0.01,
+      "editCount": 22,
+      "pointsPerEdit": 0,
+      "samples": [
+        {
+          "file": "check/bench/coverage.ts",
+          "line": 74,
+          "detail": "export function coverage(snap: Snapshot, history: Snapshot[], baselineVersion?: string) {"
+        },
+        {
+          "file": "check/bench/history.ts",
+          "line": 108,
+          "detail": "export function appendSnapshot(path: string, snap: Snapshot) {"
+        },
+        {
+          "file": "check/bench/history.ts",
+          "line": 116,
+          "detail": "export function comparable(a: Context, b: Context) {"
+        }
+      ]
+    },
+    {
+      "rank": 27,
+      "id": "hygiene:L1.05",
+      "dimension": "hygiene",
+      "kind": "signal",
+      "title": "[L1.05] `@ts-ignore` / `@ts-expect-error` / `@ts-nocheck` count",
+      "why": "`@ts-ignore` / `@ts-expect-error` / `@ts-nocheck` count: measured 1 suppressions (0.01/kLOC), target 0 (0 score at 1/kLOC).",
+      "exactFix": "Fix the type error instead of silencing the checker.",
+      "ceiling": null,
+      "pointsGain": 0,
+      "editCount": 1,
+      "pointsPerEdit": 0,
+      "samples": [
+        {
+          "file": "check/gates/gates/poteto-audit.ts",
+          "line": 4,
+          "detail": "// suppress/ts-expect-error-bare @ts-expect-error without `Ticket: <id>` or `Bug #<id>` (named debt passes)"
+        }
+      ]
+    },
+    {
+      "rank": 28,
+      "id": "hygiene:L2.03",
+      "dimension": "hygiene",
+      "kind": "signal",
+      "title": "[L2.03] Control-flow nesting depth <= 4",
+      "why": "Control-flow nesting depth <= 4: measured 3216/3217 functions nest <= 4 (99.97%), target 100% (0 at 90%).",
+      "exactFix": "Return early and extract inner loops so no block nests deeper than 4.",
+      "ceiling": null,
+      "pointsGain": 0,
+      "editCount": 1,
+      "pointsPerEdit": 0,
+      "samples": [
+        {
+          "file": "check/bench/measure.ts",
+          "line": 74,
+          "detail": "function planted(root: string, paths: string[]): Observation {"
+        }
+      ]
+    }
+  ],
+  "badges": {
+    "score": {
+      "schemaVersion": 1,
+      "label": "bedrock score",
+      "message": "87.12/100",
+      "color": "green"
+    },
+    "grade": {
+      "schemaVersion": 1,
+      "label": "bedrock grade",
+      "message": "B+",
+      "color": "green"
+    }
+  }
+}

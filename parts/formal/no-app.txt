@@ -1,0 +1,1 @@
+Proved Rattle WASM cores loaded by parts/contract.

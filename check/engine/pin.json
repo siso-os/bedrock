@@ -1,0 +1,11 @@
+{
+  "release": "one-pass-e7c3fec6748d",
+  "source": "e7c3fec6748d618cbc71b72212560578c8321ba92d706fcf7b5e3e150c3a52bb",
+  "twins": "140bfdb4eb2fabdfad7b74ddc079a3d4d339db2eabd592d4c533a3aaafb50d4b",
+  "binaries": {
+    "darwin-arm64": "ecad370b8d6a47f7b0f830a421f6f95a0d47125340b2c8d6ccbc8c0ef922cd3c",
+    "darwin-x64": "c4adac1499bb8703d566717df0c1137d9066ecc1c7b6f7f95056902bdae17bba",
+    "linux-arm64": "d0ecdd8da7277ddfe46042b78e2ddb0134e76d961a356a8b15503bc717f9ec45",
+    "linux-x64": "405a5ae6b3446f304b197654e1eac0cd0bba33867930a1558b4b7f67f7fb1a55"
+  }
+}

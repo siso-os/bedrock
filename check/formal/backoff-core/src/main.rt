@@ -1,0 +1,63 @@
+#![targets("x86_64-linux")]
+
+use std::io::Read;
+
+/// The most a retry waits: `base` doubled once for every attempt before it, and never more than `cap`.
+#[total]
+pub fn ceiling(base: u64, cap: u64, attempt: u64) -> u64
+    requires { cap ≤ 1099511627776 }
+    ensures lower_of_the_two { specs.lower_of result cap (specs.doubled base attempt) }
+{
+    let mut most: u64 = if base < cap { base } else { cap };
+    let mut i: u64 = 0;
+    while i < attempt {
+        most = if most + most < cap { most + most } else { cap };
+        i += 1;
+    }
+    most
+}
+
+/// How long it waits: the drawn part of the ceiling, `draw` 256ths of it.
+#[total]
+pub fn wait(most: u64, draw: u64) -> u64
+    requires { most ≤ 1099511627776 }
+    requires { draw < 256 }
+    ensures below_the_ceiling { 0 < most → result < most }
+    ensures nothing_of_nothing { most ≡ 0 → result ≡ 0 }
+{
+    most * draw / 256
+}
+
+/// Questions of 13 bytes, one after another: base and cap (5 bytes each, the low one first), attempt (2 bytes) and draw (1 byte).
+/// Each answer is the ceiling and the wait, in 5 bytes each, the low one first.
+#[unconfined]
+fn main() {
+    let mut bytes = Vec::new();
+    if std::io::stdin().read_to_end(&mut bytes).is_err() {
+        std::process::exit(2);
+    }
+    let mut out: Vec<u8> = Vec::new();
+    let mut at = 0;
+    while at + 12 < bytes.len() {
+        let base = bytes[at] as u64 + 256 * bytes[at + 1] as u64 + 65536 * bytes[at + 2] as u64 + 16777216 * bytes[at + 3] as u64;
+        let cap = bytes[at + 5] as u64 + 256 * bytes[at + 6] as u64 + 65536 * bytes[at + 7] as u64 + 16777216 * bytes[at + 8] as u64;
+        let attempt = bytes[at + 10] as u64 + 256 * bytes[at + 11] as u64;
+        let most = ceiling(base + 4294967296 * bytes[at + 4] as u64, cap + 4294967296 * bytes[at + 9] as u64, attempt);
+        let ms = wait(most, bytes[at + 12] as u64);
+        out.push((most % 256) as u8);
+        out.push((most / 256 % 256) as u8);
+        out.push((most / 65536 % 256) as u8);
+        out.push((most / 16777216 % 256) as u8);
+        out.push((most / 4294967296 % 256) as u8);
+        out.push((ms % 256) as u8);
+        out.push((ms / 256 % 256) as u8);
+        out.push((ms / 65536 % 256) as u8);
+        out.push((ms / 16777216 % 256) as u8);
+        out.push((ms / 4294967296 % 256) as u8);
+        at += 13;
+    }
+    use std::io::Write;
+    if std::io::stdout().write_all(&out).is_err() {
+        std::process::exit(2);
+    }
+}

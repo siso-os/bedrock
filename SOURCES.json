@@ -1,0 +1,46 @@
+{
+  "schema": "siso.sources/1",
+  "repository": "siso-os/bedrock",
+  "license": "MIT",
+  "sources": [
+    {
+      "name": "siso-ecosystem",
+      "repo": "https://github.com/siso-os/siso-ecosystem",
+      "commit": "3ff19e27c1ff093628f9293f611765af145173c6",
+      "date": "2026-12-26",
+      "license": "MIT",
+      "paths": ["parts", "check", "ship"],
+      "mode": "curated-split",
+      "note": "Ported Layer-0 bedrock-parts (parts/), deterministic verification & 7-dimension bench engines (check/), and release/kit tooling (ship/) per ADR-012. Coexists cleanly alongside siso-os/siso-ecosystem until callers migrate."
+    }
+  ],
+  "external": [
+    {
+      "name": "bedrock-machine",
+      "repo": "https://github.com/siso-os/bedrock-machine",
+      "commit": "e742f706536e39f888df072a192d38f45b9e94c5",
+      "date": "2026-12-26",
+      "license": "MIT",
+      "vendored": false,
+      "note": "Companion machine kernel: host pressure, disk, memory, backup, and DB-aware Ed25519 release receiver with zero coding-agent code (ADR-012)."
+    },
+    {
+      "name": "agent-os",
+      "repo": "https://github.com/siso-os/agent-os",
+      "commit": "524cc59d85de94eb9650891c2634b7b33101471e",
+      "date": "2026-12-26",
+      "license": "MIT",
+      "vendored": false,
+      "note": "Multi-agent factory (leases, hooks, lander, tasks, token ledger). All extract-agent-os packages live here; never required at client runtime."
+    },
+    {
+      "name": "great-library",
+      "repo": "https://github.com/siso-os/great-library",
+      "commit": "c7a53a6832cc4533aaa04213f274b70890a6ec52",
+      "date": "2026-12-26",
+      "license": "MIT",
+      "vendored": false,
+      "note": "Offline engineering knowledge, UI catalog, and public indexes. Never required at client runtime."
+    }
+  ]
+}

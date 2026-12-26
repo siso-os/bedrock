@@ -1,0 +1,52 @@
+{
+  "schema": "siso.layers/1",
+  "about": "Strict 6-folder DAG for siso-os/bedrock. ship/bin/check-repo.py fails the build on any upward, sibling-disallowed, or _archive edge (maxLegacyViolations: 0).",
+  "maxTopLevelFolders": 6,
+  "shipsToClients": true,
+  "maxLegacyViolations": 0,
+  "layers": [
+    {
+      "folder": "parts",
+      "order": 0,
+      "shipsToClients": true,
+      "artifact": "bedrock-parts",
+      "mayImport": []
+    },
+    {
+      "folder": "check",
+      "order": 1,
+      "shipsToClients": true,
+      "artifact": "bedrock-check",
+      "mayImport": ["parts"]
+    },
+    {
+      "folder": "ship",
+      "order": 2,
+      "shipsToClients": true,
+      "artifact": "bedrock-check",
+      "mayImport": ["parts", "check"]
+    },
+    {
+      "folder": "lab",
+      "order": 3,
+      "shipsToClients": false,
+      "artifact": "none",
+      "mayImport": ["parts", "check", "ship"]
+    },
+    {
+      "folder": "docs",
+      "order": null,
+      "shipsToClients": false,
+      "artifact": "none",
+      "mayImport": []
+    },
+    {
+      "folder": "_archive",
+      "order": null,
+      "shipsToClients": false,
+      "artifact": "none",
+      "mayImport": [],
+      "importForbidden": true
+    }
+  ]
+}

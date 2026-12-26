@@ -1,0 +1,24 @@
+// The bench pillar's front door: budgets in, timings and token weights out, breaches named by ID.
+export {
+  BenchUsageError, appendLedger, evaluateBudgets, loadBudgets, parseBudgets, percentile, runBenchmarks, tokensOf, treeSha, wordTokensOf,
+} from './runner.ts';
+export type { BenchResult, Budget, LedgerLine, Metric, Regression, RunOptions } from './runner.ts';
+export { main as benchMain } from './bin/siso-bench.ts';
+// v2 organism: auto-discovered probes across ten categories, measured readings, an append-only history and coverage.
+export { generate as generateBenchManifest, sourceFiles as benchSourceFiles } from './auto-gen.ts';
+export { categories as benchCategories, categoryIds as benchCategoryIds, higher, isCategory, lower, units as benchUnits } from './categories.ts';
+export type { Category, Manifest, Polarity, Probe, Reading, Recipe, Unit } from './categories.ts';
+export { coverage as benchCoverage } from './coverage.ts';
+export { appendSnapshot, comparable, context as benchContext, multiplier, readHistory, sameMetric } from './history.ts';
+export type { Context as BenchContext, Snapshot } from './history.ts';
+export { measure as measureBench } from './measure.ts';
+export { cli as benchMatrixCli, main as benchMatrixMain } from './matrix-cli.ts';
+export { buildAudit, compareAudits, diagnoseItem, diagnoseText, formatAudit, parseTimingLog, SPEED_AUDIT_SCHEMA, speedAuditMain } from './speed-audit.ts';
+export type { AuditedItem, CauseFinding, CauseId, SpeedAuditReport, SpeedDiffRow } from './speed-audit.ts';
+export { formatSuiteScan, scanSuite, SUITE_SCAN_SCHEMA } from './scan-suite.ts';
+export type { SuiteBucket, SuiteFinding, SuiteScanReport } from './scan-suite.ts';
+export { buildBadges, emitBadges, formatAgentNdjson, formatHumanScorecard, parseUnifiedBenchArgs } from './unified.ts';
+export { runUnifiedBench, UNIFIED_AGENT_SCHEMA, UNIFIED_BENCH_SCHEMA, unifiedBenchMain } from './unified.ts';
+export type { AgentFixItem, BenchBadges, BenchHit, BenchMode, CeilingHit, DimensionFinding, DimensionId } from './unified.ts';
+export type { DimensionScore, DimensionStatus, PartnerMetric, ShieldsBadge } from './unified.ts';
+export type { UnifiedBenchArgs, UnifiedBenchOptions, UnifiedBenchScorecard } from './unified.ts';

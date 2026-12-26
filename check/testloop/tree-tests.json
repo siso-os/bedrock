@@ -1,0 +1,10 @@
+{
+  "check/bench/bench.test.ts": ["check/lint/ast-grep/rules/**"],
+  "check/bench/unified.test.ts": ["**"],
+  "check/gates/gates.test.ts": ["**"],
+  "check/lint/ast-grep/ast-grep-rules.test.ts": ["check/lint/ast-grep/**"],
+  "check/lint/ast-grep/scar-rules.test.ts": ["check/lint/ast-grep/rule-tests/**", "check/lint/ast-grep/rules/**"],
+  "check/teeth/workflow-credentials.test.ts": [".github/workflows/**"],
+  "check/vaccines/scar-guards.test.ts": ["**"],
+  "parts/contract/write-file-callers.test.ts": ["check/**", "parts/**", "ship/**"]
+}

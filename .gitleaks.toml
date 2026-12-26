@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: MIT
+# gitleaks configuration for siso-os/bedrock (public MIT repository, RE2-compatible).
+title = "siso-os/bedrock gitleaks policy"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "personal-home-path"
+description = "Personal OS home directory path leak"
+regex = '''(?:/Users/[a-zA-Z][a-zA-Z0-9._-]+/|/home/[a-zA-Z][a-zA-Z0-9._-]+/)'''
+[rules.allowlist]
+regexes = [
+  '''/(?:Users|home)/(?:runner|user|username|you|yourname|your-name|your_name|me|someone|alice|bob|dev|app|node|nobody|example|fixture-person|linuxbrew)/''',
+]
+
+[[rules]]
+id = "tailnet-hostname"
+description = "Private Tailscale tailnet hostname"
+regex = '''(?i)\b[a-z0-9-]+\.(?:tail[0-9a-f]{4,}\.)?ts\.net\b'''
+[rules.allowlist]
+regexes = [
+  '''(?i)\b(?:example|sample|placeholder|fake|dummy|test|host|tail1234|tail5678)\.(?:tail[0-9a-f]{4,}\.)?ts\.net\b''',
+]
+
+[allowlist]
+description = "Allow intentional synthetic scanner test fixtures and gitleaks rule definitions"
+paths = [
+  '''^\.gitleaks\.toml$''',
+  '''^check/engine/gitleaks\.toml$''',
+  '''^ship/bin/check-repo\.py$''',
+  '''^parts/contract/secret-patterns\.test\.ts$''',
+  '''^check/bench/unified\.test\.ts$''',
+  '''^check/bench/unified\.dimensions\.test\.ts$''',
+  '''^check/scar-promote/scar-promote\.test\.ts$''',
+  '''^check/rewrite-gates/.*\.test\.ts$''',
+  '''^check/code-grader/fixtures/''',
+  '''^check/gates/fixtures/''',
+  '''^check/lint/fixtures/''',
+  '''^check/lint/ast-grep/''',
+  '''^check/truth/fixtures/''',
+]

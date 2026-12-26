@@ -1,0 +1,65 @@
+{
+  "name": "@siso-os/bedrock",
+  "version": "1.0.0",
+  "description": "Bedrock code kernel: zero-dependency runtime primitives (parts/), deterministic verification & 7-dimension benchmark engines (check/), and release/kit tooling (ship/).",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/siso-os/bedrock.git"
+  },
+  "homepage": "https://github.com/siso-os/bedrock",
+  "exports": {
+    "./app": "./parts/app/index.ts",
+    "./approvals": "./parts/approvals/index.ts",
+    "./contract": "./parts/contract/index.ts",
+    "./hear-users": "./parts/hear-users/index.ts",
+    "./llm-fence": "./parts/llm-fence/index.ts",
+    "./bench": "./check/bench/index.ts",
+    "./boundary-contract": "./check/boundary-contract/index.ts",
+    "./code-grader": "./check/code-grader/index.ts",
+    "./gates": "./check/gates/index.ts",
+    "./scan": "./check/scan/index.ts",
+    "./scar-promote": "./check/scar-promote/index.ts",
+    "./teeth": "./check/teeth/index.ts",
+    "./vaccines": "./check/vaccines/index.ts",
+    "./archive": "./ship/archive/index.ts",
+    "./deploy": "./ship/deploy/index.ts",
+    "./kit": "./ship/kit/index.ts",
+    "./shadow": "./ship/shadow/index.ts"
+  },
+  "bin": {
+    "bedrock": "./ship/bin/bedrock.ts",
+    "bedrock-bench": "./ship/bin/bedrock-bench.ts"
+  },
+  "scripts": {
+    "typecheck": "node node_modules/@typescript/native/bin/tsc -p tsconfig.json --incremental --tsBuildInfoFile .out/tsgo.tsbuildinfo",
+    "typecheck:tsc": "tsc -p tsconfig.json",
+    "lint": "oxlint -c check/lint/oxlint.json --deny-warnings --ignore-pattern '**/fixtures/**' .",
+    "test": "TZ=UTC node check/testloop/bin/siso-test.ts --mode=cold --trace=off",
+    "test:fast": "TZ=UTC node --test \"parts/**/*.test.ts\"",
+    "test:node": "TZ=UTC node --test --test-timeout=180000 \"parts/**/*.test.ts\" \"check/**/*.test.ts\" \"ship/**/*.test.ts\"",
+    "bench": "TZ=UTC node ship/bin/bedrock-bench.ts . --fast",
+    "bench:json": "TZ=UTC node ship/bin/bedrock-bench.ts . --fast --json",
+    "foundation": "TZ=UTC node ship/bin/foundation.ts",
+    "check:repo": "python3 ship/bin/check-repo.py",
+    "site-facts": "python3 ship/bin/emit-site-facts.py",
+    "site-facts:check": "python3 ship/bin/emit-site-facts.py --check",
+    "verify": "python3 ship/bin/check-repo.py && python3 ship/bin/emit-site-facts.py --check && npm run typecheck && npm run lint && npm test"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@ast-grep/cli": "0.51.3",
+    "@noble/hashes": "2.5.1",
+    "@types/node": "22.20.7",
+    "@typescript/native": "npm:typescript@7.1.2",
+    "dts-bundle-generator": "10.0.0",
+    "esbuild": "0.28.2",
+    "knip": "6.55.0",
+    "oxlint": "1.97.0",
+    "typescript": "6.0.3"
+  }
+}

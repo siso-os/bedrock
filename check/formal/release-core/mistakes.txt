@@ -1,0 +1,50 @@
+allowDuringShow~!s.frozen && !s.show_on && !s.swapping;~!s.frozen && !s.swapping;
+allowWhileFrozen~!s.frozen && !s.show_on && !s.swapping;~!s.show_on && !s.swapping;
+promoteUnproven~&& proven && !s.dev.bad~&& !s.dev.bad
+migrateWithoutBackup~!s.dev.migrated && s.dev.backed~!s.dev.migrated
+swapWithoutHold~held: true,~held: false,
+ignoreHeartbeatDeadline~s.watching && s.hb_age < 3~s.watching
+repromoteBad~&& !s.dev.bad~
+rollbackKeepsWatching~watching: false, hb_seen: false, hb_age: 0, ..s }\n    } else if kind == 17~..s }\n    } else if kind == 17
+killBlocksRollback~        !s.swapping && s.live.id != s.good.id~        !killed && !s.swapping && s.live.id != s.good.id
+killBlocksAbort~kind == 12 {\n        s.swapping~kind == 12 {\n        !killed && s.swapping
+killAllowsMigrate~!killed && quiet && s.dev.id != s.live.id && !s.dev.migrated~quiet && s.dev.id != s.live.id && !s.dev.migrated
+killAllowsBeginSwap~!killed && quiet && s.plan~quiet && s.plan
+killAllowsCompleteSwap~!killed && s.swapping~s.swapping
+killAllowsConfirm~!killed && s.watching && s.hb_seen~s.watching && s.hb_seen
+ignoreFence~&& s.plan > s.applied~
+ignoreDrift~&& s.drift <= 2 && !s.flag_drift~&& !s.flag_drift
+ignoreFlagParity~&& s.drift <= 2 && !s.flag_drift~&& s.drift <= 2
+showStartsMidSwap~!s.show_on && !s.swapping\n    } else if kind == 4~!s.show_on\n    } else if kind == 4
+freezeMidSwap~!s.frozen && !s.swapping\n    } else if kind == 7~!s.frozen\n    } else if kind == 7
+shipMidSwap~if kind == 0 {\n        !s.swapping~if kind == 0 {\n        true
+swapWhileWatching~&& !s.watching && s.dev.id~&& s.dev.id
+rollbackMidShow~(!s.show_on || (s.watching && s.hb_age >= 3))~true
+confirmWithoutHeartbeat~&& s.hb_seen && !s.swapping~&& !s.swapping
+rollbackMidSwap~        !s.swapping && s.live.id != s.good.id~        s.live.id != s.good.id
+liveNotMoved~live: s.dev,\n            good: s.live~live: s.live,\n            good: s.live
+goodForgotten~live: s.dev,\n            good: s.live~live: s.dev,\n            good: s.good
+rolledBackNotBad~bad: s.dev.bad || s.dev.id == s.live.id, ~
+refuseNothing~if !allows(kind, s) {~if false {
+ignoreGlobalLevel~let killed = s.kill_global || s.kill_backend || s.kill_brand;~let killed = s.kill_backend || s.kill_brand;
+ignoreBackendLevel~let killed = s.kill_global || s.kill_backend || s.kill_brand;~let killed = s.kill_global || s.kill_brand;
+ignoreBrandLevel~let killed = s.kill_global || s.kill_backend || s.kill_brand;~let killed = s.kill_global || s.kill_backend;
+killAnyRelease~let killed = s.kill_global || s.kill_backend || s.kill_brand;~let killed = true;
+abortReadsGlobal~kind == 12 {\n        s.swapping~kind == 12 {\n        !s.kill_global && s.swapping
+migrateIgnoresBrand~!killed && quiet && s.dev.id != s.live.id && !s.dev.migrated~!(s.kill_global || s.kill_backend) && quiet && s.dev.id != s.live.id && !s.dev.migrated
+noWayBackFromAWatch~(!s.show_on || (s.watching && s.hb_age >= 3))~!s.show_on
+badIsForgiven~dev: Card { walked: true, ..s.dev }~dev: Card { walked: true, bad: false, ..s.dev }
+driftWithoutEnd~        s.drift <= 2\n~        true\n
+unprovenIsGood~State { good: s.live, watching: false~State { good: s.dev, watching: false
+callRefusedMidSwap~s.refused_call || (s.swapping && !s.held)~s.refused_call || s.swapping
+cannotEndASwap~(!s.swapping || abort)~!s.swapping
+unprovenMayBeAsked~if !(s.live.passed && s.live.walked && s.good.passed && s.good.walked) {~if false {
+wrongHistoryMayBeAsked~if s.moved_in_show || s.moved_frozen || s.migrated_bare || s.refused_call || s.forward_killed || s.stale_swap || s.drift_swap || s.parity_swap {~if false {
+wrongWatchMayBeAsked~if s.watching && (s.hb_age > 3 ~if false && (s.hb_age > 3 
+wrongSwapMayBeAsked~if s.swapping && (!s.dev.passed ~if false && (!s.dev.passed 
+hugeNumbersMayBeAsked~    s.applied < 1000000000000 && s.plan < 1000000000000 && s.drift < 1000000000000 && s.hb_age < 1000000000000\n~    true\n
+leftAloneForEver~    if waits == 0 {~    if false {
+showWithoutEnd~s: step(4, ship, false~s: step(16, ship, false
+showNeverEnds~State { show_on: false, ..s }~State { show_on: true, ..s }
+waitsAreFree~s), waits: waits - 1, show: longest }~s), waits: waits, show: longest }
+showMayNotEnd~kind == 4 {\n        s.show_on\n~kind == 4 {\n        s.show_on && !s.watching\n

@@ -1,0 +1,366 @@
+{
+  "schema": "siso.site-facts/1",
+  "repository": "siso-os/bedrock",
+  "package": "@siso-os/bedrock",
+  "version": "1.0.0",
+  "domain": "bedrock",
+  "license": "MIT",
+  "ships_to_clients": true,
+  "generated_from": "ship/bin/emit-site-facts.py",
+  "urls": {
+    "repository": "https://github.com/siso-os/bedrock",
+    "bedrock_machine": "https://github.com/siso-os/bedrock-machine",
+    "agent_os": "https://github.com/siso-os/agent-os",
+    "great_library": "https://github.com/siso-os/great-library",
+    "organization": "https://github.com/siso-os"
+  },
+  "top_level_folders": [
+    "_archive",
+    "check",
+    "docs",
+    "lab",
+    "parts",
+    "ship"
+  ],
+  "runtime": {
+    "language": "typescript",
+    "min_node": ">=22.18",
+    "runtime_dependencies": 0,
+    "dev_dependencies": 9,
+    "layer_violations": 0
+  },
+  "counts": {
+    "tracked_files": 1352,
+    "ts_files": 722,
+    "test_files": 246,
+    "test_files_by_layer": {
+      "parts": 21,
+      "check": 203,
+      "ship": 22
+    },
+    "test_cases_static": 1618,
+    "parts_packages": 6,
+    "check_packages": 21,
+    "ship_packages": 5,
+    "scars": 38,
+    "scars_guarded": 38,
+    "scars_planted": 38
+  },
+  "cli_verbs": [
+    "bench",
+    "check",
+    "parts",
+    "scars",
+    "site-facts"
+  ],
+  "packages": {
+    "parts": [
+      {
+        "name": "app",
+        "path": "parts/app",
+        "layer": "parts",
+        "files": 5,
+        "ts_files": 4,
+        "test_files": 2
+      },
+      {
+        "name": "approvals",
+        "path": "parts/approvals",
+        "layer": "parts",
+        "files": 6,
+        "ts_files": 4,
+        "test_files": 1
+      },
+      {
+        "name": "contract",
+        "path": "parts/contract",
+        "layer": "parts",
+        "files": 65,
+        "ts_files": 64,
+        "test_files": 16
+      },
+      {
+        "name": "formal",
+        "path": "parts/formal",
+        "layer": "parts",
+        "files": 56,
+        "ts_files": 0,
+        "test_files": 0
+      },
+      {
+        "name": "hear-users",
+        "path": "parts/hear-users",
+        "layer": "parts",
+        "files": 4,
+        "ts_files": 4,
+        "test_files": 1
+      },
+      {
+        "name": "llm-fence",
+        "path": "parts/llm-fence",
+        "layer": "parts",
+        "files": 8,
+        "ts_files": 8,
+        "test_files": 1
+      }
+    ],
+    "check": [
+      {
+        "name": "bench",
+        "path": "check/bench",
+        "layer": "check",
+        "files": 32,
+        "ts_files": 30,
+        "test_files": 5
+      },
+      {
+        "name": "boundary-contract",
+        "path": "check/boundary-contract",
+        "layer": "check",
+        "files": 5,
+        "ts_files": 4,
+        "test_files": 1
+      },
+      {
+        "name": "code-grader",
+        "path": "check/code-grader",
+        "layer": "check",
+        "files": 118,
+        "ts_files": 44,
+        "test_files": 10
+      },
+      {
+        "name": "compound",
+        "path": "check/compound",
+        "layer": "check",
+        "files": 9,
+        "ts_files": 8,
+        "test_files": 0
+      },
+      {
+        "name": "docgc",
+        "path": "check/docgc",
+        "layer": "check",
+        "files": 14,
+        "ts_files": 13,
+        "test_files": 1
+      },
+      {
+        "name": "dst",
+        "path": "check/dst",
+        "layer": "check",
+        "files": 42,
+        "ts_files": 41,
+        "test_files": 21
+      },
+      {
+        "name": "engine",
+        "path": "check/engine",
+        "layer": "check",
+        "files": 48,
+        "ts_files": 8,
+        "test_files": 5
+      },
+      {
+        "name": "equiv",
+        "path": "check/equiv",
+        "layer": "check",
+        "files": 4,
+        "ts_files": 3,
+        "test_files": 1
+      },
+      {
+        "name": "formal",
+        "path": "check/formal",
+        "layer": "check",
+        "files": 142,
+        "ts_files": 24,
+        "test_files": 15
+      },
+      {
+        "name": "gates",
+        "path": "check/gates",
+        "layer": "check",
+        "files": 88,
+        "ts_files": 61,
+        "test_files": 18
+      },
+      {
+        "name": "host",
+        "path": "check/host",
+        "layer": "check",
+        "files": 10,
+        "ts_files": 9,
+        "test_files": 3
+      },
+      {
+        "name": "lint",
+        "path": "check/lint",
+        "layer": "check",
+        "files": 231,
+        "ts_files": 15,
+        "test_files": 7
+      },
+      {
+        "name": "proved-skip",
+        "path": "check/proved-skip",
+        "layer": "check",
+        "files": 35,
+        "ts_files": 19,
+        "test_files": 8
+      },
+      {
+        "name": "rewrite-gates",
+        "path": "check/rewrite-gates",
+        "layer": "check",
+        "files": 45,
+        "ts_files": 40,
+        "test_files": 15
+      },
+      {
+        "name": "scan",
+        "path": "check/scan",
+        "layer": "check",
+        "files": 17,
+        "ts_files": 16,
+        "test_files": 5
+      },
+      {
+        "name": "scar-promote",
+        "path": "check/scar-promote",
+        "layer": "check",
+        "files": 9,
+        "ts_files": 8,
+        "test_files": 1
+      },
+      {
+        "name": "teeth",
+        "path": "check/teeth",
+        "layer": "check",
+        "files": 53,
+        "ts_files": 46,
+        "test_files": 17
+      },
+      {
+        "name": "testloop",
+        "path": "check/testloop",
+        "layer": "check",
+        "files": 71,
+        "ts_files": 64,
+        "test_files": 20
+      },
+      {
+        "name": "trace-compile",
+        "path": "check/trace-compile",
+        "layer": "check",
+        "files": 8,
+        "ts_files": 7,
+        "test_files": 2
+      },
+      {
+        "name": "truth",
+        "path": "check/truth",
+        "layer": "check",
+        "files": 105,
+        "ts_files": 92,
+        "test_files": 33
+      },
+      {
+        "name": "vaccines",
+        "path": "check/vaccines",
+        "layer": "check",
+        "files": 23,
+        "ts_files": 22,
+        "test_files": 10
+      }
+    ],
+    "ship": [
+      {
+        "name": "archive",
+        "path": "ship/archive",
+        "layer": "ship",
+        "files": 3,
+        "ts_files": 2,
+        "test_files": 0
+      },
+      {
+        "name": "bin",
+        "path": "ship/bin",
+        "layer": "ship",
+        "files": 9,
+        "ts_files": 7,
+        "test_files": 3
+      },
+      {
+        "name": "deploy",
+        "path": "ship/deploy",
+        "layer": "ship",
+        "files": 22,
+        "ts_files": 19,
+        "test_files": 11
+      },
+      {
+        "name": "kit",
+        "path": "ship/kit",
+        "layer": "ship",
+        "files": 19,
+        "ts_files": 15,
+        "test_files": 6
+      },
+      {
+        "name": "shadow",
+        "path": "ship/shadow",
+        "layer": "ship",
+        "files": 8,
+        "ts_files": 6,
+        "test_files": 2
+      }
+    ]
+  },
+  "bench": {
+    "receipt_path": "docs/receipts/bedrock-bench.json",
+    "schema": "siso.bench-scorecard/1",
+    "mode": "fast",
+    "overall": 87.12,
+    "raw_overall": 87.12,
+    "grade": "B+",
+    "ceilings": 0,
+    "dimensions": {
+      "latency": {
+        "status": "MEASURED",
+        "score": 46,
+        "summary": "5 static physics killer(s), 248 test file(s)"
+      },
+      "hygiene": {
+        "status": "MEASURED",
+        "score": 76.7,
+        "summary": "code-grader L1=77 L2=75 L3=85 L4=71 (23 signal(s) below 100%)"
+      },
+      "security": {
+        "status": "MEASURED",
+        "score": 100,
+        "summary": "Clean: 0 secrets, 0 injections, 0 denied SPDX, 0 ee/ dirs, 0 private leaks"
+      },
+      "scars": {
+        "status": "MEASURED",
+        "score": 100,
+        "summary": "38/38 guards exist, 38/38 planted repros, 79 planted test file(s)"
+      },
+      "weight": {
+        "status": "MEASURED",
+        "score": 100,
+        "summary": "prodDeps=0, devDeps=9, transitive=151"
+      },
+      "web": {
+        "status": "N/A",
+        "score": null,
+        "summary": "No HTML/CSS/JSX/TSX web assets found \u2014 excluded from overall average"
+      },
+      "agentReadiness": {
+        "status": "MEASURED",
+        "score": 100,
+        "summary": "AGENTS.md=3049B, rootDirs=6, manifests=3/3"
+      }
+    }
+  }
+}
