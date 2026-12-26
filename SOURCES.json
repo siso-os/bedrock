@@ -9,9 +9,9 @@
       "commit": "3ff19e27c1ff093628f9293f611765af145173c6",
       "date": "2026-12-26",
       "license": "MIT",
-      "paths": ["parts", "check", "ship"],
+      "paths": ["parts", "check", "ship", ".github/basics-gitleaks.toml", ".github/workflows/basics.yml", ".github/workflows/drills.yml", ".github/workflows/mistakes.yml"],
       "mode": "curated-split",
-      "note": "Ported Layer-0 bedrock-parts (parts/), deterministic verification & 7-dimension bench engines (check/), and release/kit tooling (ship/) per ADR-012. Coexists cleanly alongside siso-os/siso-ecosystem until callers migrate."
+      "note": "Ported Layer-0 bedrock-parts (parts/), deterministic verification & 7-dimension bench engines (check/), release/kit tooling & siso-basics CLI (ship/), and reusable workflow providers (basics.yml, drills.yml, mistakes.yml + basics-gitleaks.toml) per ADR-012. Coexists cleanly alongside siso-os/siso-ecosystem until callers migrate."
     }
   ],
   "external": [

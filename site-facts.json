@@ -30,15 +30,15 @@
     "layer_violations": 0
   },
   "counts": {
-    "tracked_files": 1352,
-    "ts_files": 722,
-    "test_files": 246,
+    "tracked_files": 1360,
+    "ts_files": 726,
+    "test_files": 249,
     "test_files_by_layer": {
       "parts": 21,
       "check": 203,
-      "ship": 22
+      "ship": 25
     },
-    "test_cases_static": 1618,
+    "test_cases_static": 1633,
     "parts_packages": 6,
     "check_packages": 21,
     "ship_packages": 5,
@@ -287,9 +287,9 @@
         "name": "bin",
         "path": "ship/bin",
         "layer": "ship",
-        "files": 9,
-        "ts_files": 7,
-        "test_files": 3
+        "files": 13,
+        "ts_files": 11,
+        "test_files": 6
       },
       {
         "name": "deploy",
