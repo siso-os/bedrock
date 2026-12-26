@@ -40,11 +40,20 @@ jobs:
       - name: Verify site-facts.json parity
         run: python3 ship/bin/emit-site-facts.py --check
 
-      - name: Run gitleaks secret scan
-        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
-        env:
-          GITLEAKS_CONFIG: .gitleaks.toml
-          GITLEAKS_ENABLE_SUMMARY: 'false'
+      - name: Install gitleaks (SHA-256 pinned, OSS CLI)
+        run: |
+          set -euo pipefail
+          curl -fsSL -o "${RUNNER_TEMP}/gitleaks.tgz" \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  ${RUNNER_TEMP}/gitleaks.tgz" | sha256sum -c -
+          mkdir -p "${RUNNER_TEMP}/bin"
+          tar xzf "${RUNNER_TEMP}/gitleaks.tgz" -C "${RUNNER_TEMP}/bin" gitleaks
+          echo "${RUNNER_TEMP}/bin" >> "${GITHUB_PATH}"
+
+      - name: Scan git history and working tree with gitleaks
+        run: |
+          gitleaks git -c .gitleaks.toml --redact --no-banner .
+          gitleaks detect --no-git --source . -c .gitleaks.toml --redact --no-banner
 
   verify:
     runs-on: ubuntu-24.04
@@ -75,6 +84,17 @@ jobs:
 
       - name: Lint (oxlint --deny-warnings)
         run: npm run lint
+
+      - name: Enable bubblewrap and unprivileged user namespaces (Linux)
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          if [ -f /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+          bwrap --unshare-user --ro-bind / / true
+          unshare --user --map-root-user --mount true
 
       - name: Run all tests across parts/, check/, and ship/ (0 skips)
         run: |
