@@ -96,6 +96,16 @@ jobs:
           bwrap --unshare-user --ro-bind / / true
           unshare --user --map-root-user --mount true
 
+      - name: Install gitleaks (SHA-256 pinned, OSS CLI)
+        run: |
+          set -euo pipefail
+          curl -fsSL -o "${RUNNER_TEMP}/gitleaks.tgz" \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  ${RUNNER_TEMP}/gitleaks.tgz" | sha256sum -c -
+          mkdir -p "${RUNNER_TEMP}/bin"
+          tar xzf "${RUNNER_TEMP}/gitleaks.tgz" -C "${RUNNER_TEMP}/bin" gitleaks
+          echo "${RUNNER_TEMP}/bin" >> "${GITHUB_PATH}"
+
       - name: Run all tests across parts/, check/, and ship/ (0 skips)
         run: |
           set -euo pipefail
