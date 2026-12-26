@@ -110,12 +110,12 @@ jobs:
         run: |
           set -euo pipefail
           TZ=UTC node ship/bin/bedrock-bench.ts . --fast --json --min-score 80 > /tmp/bench-smoke.json
-          python3 -c '
+          python3 - <<'PY'
           import json
           d = json.load(open("/tmp/bench-smoke.json"))
           assert d["schema"] == "siso.bench-scorecard/1"
           assert d["target"]["name"] == "@siso-os/bedrock"
           assert len(d["dimensions"]) == 7
-          assert d["ceilings"] == [], f"unexpected ceilings: {d[\"ceilings\"]}"
-          print(f"bedrock-bench smoke OK: {d[\"overall\"]}/100 ({d[\"grade\"]})")
-          '
+          assert d["ceilings"] == [], f"unexpected ceilings: {d['ceilings']}"
+          print(f"bedrock-bench smoke OK: {d['overall']}/100 ({d['grade']})")
+          PY
